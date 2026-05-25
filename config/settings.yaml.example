@@ -1,0 +1,28 @@
+gcp:
+  project_id: powerads-2026
+  location: US
+
+bigquery:
+  datasets:
+    raw: takehome_de_raw
+    reporting: takehome_de_reporting
+  source:
+    project: bigquery-public-data
+    dataset: ga4_obfuscated_sample_ecommerce
+    table_prefix: events_
+
+date_range:
+  # full coverage of the public dataset
+  start: '2020-11-01'
+  end: '2021-01-31'
+
+sheet:
+  id: ''  # populated after sheet creation, mirror to .env SHEET_ID
+  tabs:
+    daily: Daily Metrics
+    weekly: Weekly Metrics
+    top_products: Top Products
+
+reporting:
+  top_products_limit: 20
+  week_definition: iso  # iso = Mon-Sun; alternative: 'sunday' for Sun-Sat
